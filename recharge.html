@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 800px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+.main-form-area {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.left-side, .right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+select, input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    flex: 1;
+}
+
+#generate-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#save-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#recharge-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    margin-top: 0;
+    width: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color:#f9f9f9;
+}
+    </style>
+</head>
+<body>
+     <div class="container">
+        <h1>RECHARGE CARD</h1>
+        <div class="main-form-area">
+            <div class="left-side">
+                <div class="input-group">
+                    <label for="network">Network:</label>
+                    <select id="network">
+                        <option value="">Select your network</option>
+                        <option value="GLO">GLO</option>
+                        <option value="MTN">MTN</option>
+                        <option value="Airtel">Airtel</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">Amount:</label>
+                    <select id="amount">
+                        <option value="">Select amount</option>
+                        <option value="100">100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="recharge-code">Recharge Code:</label>
+                    <input type="text" id="recharge-code" readonly>
+                </div>
+
+                <div class="button-group">
+                    <button id="generate-btn">Generate</button>
+                    <button id="save-btn">Save</button>
+                </div>
+            </div>
+
+            <div class="right-side">
+                <div class="input-group">
+                    <label for="pin">Pin:</label>
+                    <input type="text" id="pin-input">
+                </div>
+                <button id="recharge-btn">Recharge</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>Recharge Cards</h2>
+        <table id="recharge-table">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>Network</th>
+                    <th>Amount</th>
+                    <th>Pin</th>
+                    <th>Recharge Code</th>
+                    <th>Status</th>
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+    <script>
+const networkSelect = document.getElementById('network');
+const amountSelect = document.getElementById('amount');
+const rechargeCodeInput = document.getElementById('recharge-code');
+const generateBtn = document.getElementById('generate-btn');
+const saveBtn = document.getElementById('save-btn');
+const pinInput = document.getElementById('pin-input');
+const rechargeBtn = document.getElementById('recharge-btn');
+const rechargeTableBody = document.querySelector('#recharge-table tbody');
+
+let serialNumber = 0;
+
+
+function generateCode() {
+    let code = '';
+    for (let i = 0; i < 11; i++) {
+        code += Math.floor(Math.random() * 10);
+    }
+    return code;
+}
+
+generateBtn.addEventListener('click', () => {
+    rechargeCodeInput.value = generateCode();
+});
+
+saveBtn.addEventListener('click', () => {
+    const selectedNetwork = networkSelect.value;
+    const selectedAmount = amountSelect.value;
+    const rechargeCode = rechargeCodeInput.value;
+
+    if (!selectedNetwork || !selectedAmount || !rechargeCode) {
+        alert('Please select a network and amount, and generate a recharge code first.');
+        return;
+    }
+
+    serialNumber++;
+    const sn = serialNumber;
+    const pin = '*123*'; 
+    const status = 'Not Used';
+    const date = new Date().toLocaleDateString();
+
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+        <td>${sn}</td>
+        <td>${selectedNetwork}</td>
+        <td>${selectedAmount}</td>
+        <td>${pin}</td>
+        <td>${rechargeCode}</td>
+        <td class="status">${status}</td>
+        <td>${date}</td>
+    `;
+
+    newRow.setAttribute('data-recharge-code', rechargeCode);
+
+    rechargeTableBody.appendChild(newRow);
+
+    networkSelect.value = '';
+    amountSelect.value = '';
+    rechargeCodeInput.value = '';
+    pinInput.value = '';
+});
+
+rechargeBtn.addEventListener('click', () => {
+    const enteredPin = pinInput.value;
+
+    if (!enteredPin) {
+        alert('Please enter a pin to recharge.');
+        return;
+    }
+
+    let foundCard = false;
+
+    const rows = rechargeTableBody.querySelectorAll('tr');
+    rows.forEach(row => {
+        const rechargeCode = row.getAttribute('data-recharge-code');
+        const statusCell = row.querySelector('.status');
+        
+        if (rechargeCode === enteredPin && statusCell.textContent === 'Not Used') {
+            statusCell.textContent = 'Used';
+            foundCard = true;
+            alert('Recharge successful!');
+        } else if (rechargeCode === enteredPin && statusCell.textContent === 'Used') {
+            foundCard = true;
+            alert('This card has already been used.');
+        }
+    });
+
+    if (!foundCard) {
+        alert('Invalid recharge code.');
+    }
+});
+</script>
+</body>
+</html>
